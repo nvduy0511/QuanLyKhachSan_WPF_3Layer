@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{225D8B38-AD67-475B-8D6D-4A3F7A4885BA}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>QuanLyKhachSan</RootNamespace>
-    <AssemblyName>QuanLyKhachSan</AssemblyName>
+    <RootNamespace>GUI</RootNamespace>
+    <AssemblyName>GUI</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -63,7 +63,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="DangNhap.xaml.cs">
+    <Compile Include="View\DangNhap.xaml.cs">
       <DependentUpon>DangNhap.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_Controlbar.xaml.cs">
@@ -75,14 +75,20 @@
     <Compile Include="UserControls\uc_ThuePhong.xaml.cs">
       <DependentUpon>uc_ThuePhong.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\DangNhap.xaml.cs">
-      <DependentUpon>DangNhap.xaml</DependentUpon>
+    <Compile Include="View\DatPhong.xaml.cs">
+      <DependentUpon>DatPhong.xaml</DependentUpon>
     </Compile>
-    <Page Include="DangNhap.xaml">
+    <Compile Include="View\ThemPhong.xaml.cs">
+      <DependentUpon>ThemPhong.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_PhieuThue.xaml.cs">
+      <DependentUpon>uc_PhieuThue.xaml</DependentUpon>
+    </Compile>
+    <Page Include="View\DangNhap.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="MainWindow.xaml">
+    <Page Include="View\MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -90,7 +96,7 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="MainWindow.xaml.cs">
+    <Compile Include="View\MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
@@ -106,7 +112,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\DangNhap.xaml">
+    <Page Include="View\DatPhong.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ThemPhong.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uc_PhieuThue.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -143,6 +157,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Res\backGround_DN.png" />
+    <Resource Include="Res\edit.png" />
+    <Resource Include="Res\delete.png" />
+    <Resource Include="Res\delete_vs2.png" />
     <Content Include="Res\Home0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -155,6 +172,12 @@
     <Content Include="Res\Home3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="BUS\BUS.csproj">
+      <Project>{a2fb5ba7-45ad-4891-8d67-5504f92bc602}</Project>
+      <Name>BUS</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="packages\MaterialDesignThemes.4.1.0\build\MaterialDesignThemes.targets" Condition="Exists('packages\MaterialDesignThemes.4.1.0\build\MaterialDesignThemes.targets')" />

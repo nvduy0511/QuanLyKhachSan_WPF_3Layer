@@ -4,14 +4,14 @@ using System.Windows.Input;
 using System.Windows.Navigation;
 using System.Diagnostics;
 using System;
-using QuanLyKhachSan.UserControls;
+using GUI.UserControls;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Media;
 using System.Threading;
 using MaterialDesignThemes.Wpf;
 
-namespace QuanLyKhachSan
+namespace GUI.View
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
@@ -21,7 +21,7 @@ namespace QuanLyKhachSan
         #region uc_view
         public uc_Controlbar ctl_bar;
         public uc_Home Home;
-        public uc_ThuePhong ThuePhong_View;
+        public uc_PhieuThue ThuePhong_View;
         #endregion
         public List<ItemMenuMainWindow> listMenu { get; set; }
         private string title_Main;
@@ -66,7 +66,6 @@ namespace QuanLyKhachSan
             this.DataContext = this;
             this.MaxHeight = SystemParameters.MaximizedPrimaryScreenHeight;
             this.MaxWidth = SystemParameters.MaximizedPrimaryScreenWidth;
-
         }
         #region method
         public event PropertyChangedEventHandler PropertyChanged;
@@ -114,8 +113,8 @@ namespace QuanLyKhachSan
                     contenDisplayMain.Content = Home;
                     break;
                 case 1:
-                    if(ThuePhong_View==null)
-                        ThuePhong_View = new uc_ThuePhong();
+                    if (ThuePhong_View == null)
+                        ThuePhong_View = new uc_PhieuThue();
                     contenDisplayMain.Content = ThuePhong_View;
                     break;
             }

@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace QuanLyKhachSan
+namespace GUI.View
 {
     /// <summary>
     /// Interaction logic for DangNhap.xaml
@@ -32,10 +32,11 @@ namespace QuanLyKhachSan
             e.Handled = false;
         }
 
-        private void click_DangNhap(object sender, RoutedEventArgs e)
+
+        private void btn_Close_Click(object sender, RoutedEventArgs e)
         {
-            Button btnDangNhap = sender as Button;
-            Window dnWindow = Window.GetWindow(btnDangNhap);
+            Button btnclose = sender as Button;
+            Window dnWindow = Window.GetWindow(btnclose);
             dnWindow.Close();
         }
     }
