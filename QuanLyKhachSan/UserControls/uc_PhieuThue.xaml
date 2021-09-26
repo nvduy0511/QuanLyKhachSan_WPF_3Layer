@@ -47,7 +47,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Button Grid.Column="0" Style="{DynamicResource MaterialDesignToolButton}">
-                            <materialDesign:PackIcon Kind="Search" Opacity=".56" />
+                            <materialDesign:PackIcon Kind="Search" Opacity="0.56" />
                         </Button>
                         <TextBox Grid.Column="1"
                                 Margin="0 0 10 0"
