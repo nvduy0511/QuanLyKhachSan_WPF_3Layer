@@ -34,14 +34,14 @@ namespace GUI.View
                 lsNam.Add(i);
             }
             cbNam.ItemsSource = lsNam;
-            cbThang.Text = "10";
-            cbNam.Text = "2021";
+            cbThang.Text = DateTime.Now.Month.ToString();
+            cbNam.Text = DateTime.Now.Year.ToString();
         }
 
         private void reportViewer_Load(object sender, EventArgs e)
         {
             this.reportViewer.LocalReport.ReportPath = "Report.rdlc";
-            var reportDataSource = new ReportDataSource("DataSet1", HoaDonBUS.GetInstance().layHoaDonTheoThangNam(10, 2021));
+            var reportDataSource = new ReportDataSource("DataSet1", HoaDonBUS.GetInstance().layHoaDonTheoThangNam(DateTime.Now.Month, DateTime.Now.Year));
             this.reportViewer.LocalReport.DataSources.Clear(); //clear 
             this.reportViewer.LocalReport.DataSources.Add(reportDataSource);
             this.reportViewer.RefreshReport();
@@ -53,7 +53,7 @@ namespace GUI.View
             int nam;
             if(cbNam.SelectedValue == null)
             {
-                nam = 2020;
+                nam = DateTime.Now.Year;
             }
             else
             {
@@ -72,7 +72,7 @@ namespace GUI.View
             int nam;
             if (cbNam.SelectedValue == null)
             {
-                nam = 2020;
+                nam = DateTime.Now.Year;
             }
             else
             {

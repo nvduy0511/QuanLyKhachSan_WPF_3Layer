@@ -41,8 +41,8 @@ namespace GUI.UserControls
                 string.Format("{0} ({1:P})", "", chartPoint.Participation);
 
             Labels = new[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10","11","12" };
-            cbNam.Text = "2021";
-            cbThang.Text = "10";
+            cbNam.Text = DateTime.Now.Year.ToString();
+            cbThang.Text = DateTime.Now.Month.ToString();
 
         }
 
