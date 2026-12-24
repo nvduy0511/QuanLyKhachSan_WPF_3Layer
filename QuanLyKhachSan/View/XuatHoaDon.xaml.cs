@@ -34,7 +34,7 @@ namespace GUI.View
         {
             InitializeComponent();
         }
-        public XuatHoaDon(int maNV, Phong_Custom ph, ObservableCollection<DichVu_DaChon> lsDV) : this()
+        public XuatHoaDon(int maNV, Phong_Custom ph, ObservableCollection<DichVu_DaChon> lsDV, bool xemTruoc = false) : this()
         {
             this.MaNV = maNV;
             this.Phong = ph;
@@ -60,31 +60,15 @@ namespace GUI.View
                 txbNgayLapHD.Text = DateTime.Now.ToString();
                 txbTongTien.Text = string.Format("{0:0,0 VND}", ((tienDV == null ? 0 : tienDV) + tienPhong));
 
-                //Thêm hóa đơn vào DB
-                HoaDon hd = new HoaDon()
+                if (xemTruoc)
                 {
-                    MaNV = this.MaNV,
-                    MaCTPT = Phong.MaCTPT,
-                    NgayLap = DateTime.Now,
-                    TongTien = decimal.Parse(((tienDV == null ? 0 : tienDV) + tienPhong).ToString())
-                };
-                string error = string.Empty;
-                if (!HoaDonBUS.GetInstance().themHoaDon(hd, out error))
-                {
-                    new DialogCustoms("Thêm hóa đơn thất bại!\nLỗi:" + error, "Thông báo", DialogCustoms.OK).ShowDialog();
+                    txbTieuDe.Text = "Tạm Tính";
+                    txbSoHoaDon.Text = "Chưa thanh toán";
+                    btnInHoaDon.Visibility = Visibility.Hidden;
                 }
-                txbSoHoaDon.Text = hd.MaHD.ToString();
-                //Sửa trạng thái của ctpt
-                string errorSuaCTPT = string.Empty;
-                if (!CT_PhieuThueBUS.GetInstance().suaTinhTrangThuePhong(Phong.MaCTPT, "Đã thanh toán", out errorSuaCTPT))
+                else
                 {
-                    new DialogCustoms("Lỗi sửa CTPT\nLỗi:" + errorSuaCTPT, "Thông báo", DialogCustoms.OK).ShowDialog();
-                }
-                // Cập nhật lại tiền phòng và ngày trả thực tế
-                string errorCapNhatCTPT = string.Empty;
-                if(!CT_PhieuThueBUS.GetInstance().capNhatTienVaNgayTraThucTe(ph.MaCTPT ,tienPhong,DateTime.Now, out errorCapNhatCTPT))
-                {
-                    new DialogCustoms("Lỗi cập nhật CTPT\nLỗi:" + errorCapNhatCTPT, "Thông báo", DialogCustoms.OK).ShowDialog();
+                    luuHoaDon(tienPhong, tienDV);
                 }
                 // Thêm 1 dịch vụ là thuê phòng vào 
                 DichVu_DaChon dv = new DichVu_DaChon()
@@ -104,6 +88,36 @@ namespace GUI.View
             }
         }
 
+        private void luuHoaDon(decimal? tienPhong, decimal? tienDV)
+        {
+            //Thêm hóa đơn vào DB
+            HoaDon hd = new HoaDon()
+            {
+                MaNV = this.MaNV,
+                MaCTPT = Phong.MaCTPT,
+                NgayLap = DateTime.Now,
+                TongTien = decimal.Parse(((tienDV == null ? 0 : tienDV) + tienPhong).ToString())
+            };
+            string error = string.Empty;
+            if (!HoaDonBUS.GetInstance().themHoaDon(hd, out error))
+            {
+                new DialogCustoms("Thêm hóa đơn thất bại!\nLỗi:" + error, "Thông báo", DialogCustoms.OK).ShowDialog();
+            }
+            txbSoHoaDon.Text = hd.MaHD.ToString();
+            //Sửa trạng thái của ctpt
+            string errorSuaCTPT = string.Empty;
+            if (!CT_PhieuThueBUS.GetInstance().suaTinhTrangThuePhong(Phong.MaCTPT, "Đã thanh toán", out errorSuaCTPT))
+            {
+                new DialogCustoms("Lỗi sửa CTPT\nLỗi:" + errorSuaCTPT, "Thông báo", DialogCustoms.OK).ShowDialog();
+            }
+            // Cập nhật lại tiền phòng và ngày trả thực tế
+            string errorCapNhatCTPT = string.Empty;
+            if(!CT_PhieuThueBUS.GetInstance().capNhatTienVaNgayTraThucTe(Phong.MaCTPT ,tienPhong,DateTime.Now, out errorCapNhatCTPT))
+            {
+                new DialogCustoms("Lỗi cập nhật CTPT\nLỗi:" + errorCapNhatCTPT, "Thông báo", DialogCustoms.OK).ShowDialog();
+            }
+        }
+
         public XuatHoaDon(int mahd) : this()
         {
             try
@@ -118,13 +132,26 @@ namespace GUI.View
                 txbSoPhong.Text = hd.CT_PhieuThue.SoPhong;
                 DateTime ngayBD = hd.CT_PhieuThue.NgayBD.Value;
                 DateTime ngayKT = hd.CT_PhieuThue.NgayKT.Value;
-                TimeSpan Time = ngayKT - ngayBD;
-                int sogio = (int)Time.TotalHours;
-                int songay = (int)Time.TotalDays + 1;
-                bool isDay = false;
-                if (sogio > 24)
+                int sogio = PhongBUS.GetInstance().demSoGio(ngayBD, ngayKT);
+                int songay = PhongBUS.GetInstance().demSoNgay(ngayBD, ngayKT);
+                bool isDay = sogio >= 24;
+                if (!isDay)
                 {
-                    isDay = true;
+                    //Hóa đơn trả sớm: tối thiểu 1 giờ, hoặc đã thu theo mức trần giá 1 ngày
+                    decimal? tienPhong = hd.CT_PhieuThue.TienPhong;
+                    if (sogio == 0 && tienPhong > 0)
+                    {
+                        sogio = 1;
+                    }
+                    if (tienPhong != sogio * PhongBUS.GetInstance().layTienPhongTheoSoPhong(hd.CT_PhieuThue.SoPhong, false)
+                        && tienPhong == PhongBUS.GetInstance().layTienPhongTheoSoPhong(hd.CT_PhieuThue.SoPhong, true))
+                    {
+                        isDay = true;
+                        songay = 1;
+                    }
+                }
+                if (isDay)
+                {
                     txbSoNgayOrGio.Text = "Số ngày: ";
                     txbSoNgay.Text = songay.ToString();
                 }
@@ -141,7 +168,7 @@ namespace GUI.View
                 ls = new List<DichVu_DaChon>(CTSDDV_BUS.GetInstance().getCTSDDVtheoMaCTPT(hd.MaCTPT));
                 DichVu_DaChon dv = new DichVu_DaChon()
                 {
-                    SoLuong = sogio > 24 ? songay : sogio,
+                    SoLuong = isDay ? songay : sogio,
                     TenDV = "Thuê phòng",
                     Gia = PhongBUS.GetInstance().layTienPhongTheoSoPhong(hd.CT_PhieuThue.SoPhong, isDay),
                     ThanhTien = hd.CT_PhieuThue.TienPhong

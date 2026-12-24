@@ -16,6 +16,8 @@ using GUI.View;
 using BUS;
 using DAL.DTO;
 using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Windows.Threading;
 
 namespace GUI.UserControls
 {
@@ -30,6 +32,11 @@ namespace GUI.UserControls
         ObservableCollection<Phong_Custom> lsPhongDoi;
         ObservableCollection<Phong_Custom> lsPhongGiaDinh;
         ObservableCollection<Phong_Custom> lsTrong;
+        DispatcherTimer timer = new DispatcherTimer();
+        //false khi nhân viên tự chọn ngày giờ khác để xem
+        bool theoGioHienTai;
+        //true khi chương trình tự đặt ngày giờ, để không tải lại dữ liệu nhiều lần
+        bool dangDatGio;
         #endregion
 
         private int maNV;
@@ -42,8 +49,6 @@ namespace GUI.UserControls
             lsPhong = new List<Phong_Custom>();
             lsTrong = new ObservableCollection<Phong_Custom>();
             initEvent();
-            dtpChonNgay.Text = DateTime.Now.ToShortDateString();
-            tpGio.Text = "12:00 AM";
         }
         public uc_Phong(int maNV):this()
         {
@@ -88,6 +93,9 @@ namespace GUI.UserControls
             rdTatCaPhong.Click += rb_Click;
             rdTatCaLoaiPhong.Click += rb_Click;
             rdTatCa.Click += rb_Click;
+            //Tự cập nhật theo giờ hiện tại, dừng khi rời menu Phòng
+            timer.Tick += timer_Tick;
+            Unloaded += (s, e) => timer.Stop();
 
         }
 
@@ -205,6 +213,48 @@ namespace GUI.UserControls
             CollectionViewSource.GetDefaultView(lvPhongDoi.ItemsSource).Refresh();
             CollectionViewSource.GetDefaultView(lvPhongGiaDinh.ItemsSource).Refresh();
         }
+        private void datGioHienThi(DateTime gio)
+        {
+            dangDatGio = true;
+            dtpChonNgay.Text = gio.ToShortDateString();
+            tpGio.Text = gio.ToString("h:mm tt", CultureInfo.InvariantCulture);
+            dangDatGio = false;
+        }
+
+        //Chạy lại vào đầu phút kế tiếp
+        private void henGioCapNhat()
+        {
+            timer.Interval = TimeSpan.FromSeconds(60 - DateTime.Now.Second);
+            timer.Start();
+        }
+
+        //Tải lại phòng theo giờ hiện tại nhưng giữ nguyên bộ lọc nhân viên đang chọn
+        private void capNhatTheoGioHienTai()
+        {
+            DateTime now = DateTime.Now;
+            lsPhong = PhongBUS.GetInstance().getDataPhongCustomTheoNgay(now);
+            datGioHienThi(now);
+
+            Predicate<object> locDon = CollectionViewSource.GetDefaultView(lsPhongDon).Filter;
+            Predicate<object> locDoi = CollectionViewSource.GetDefaultView(lsPhongDoi).Filter;
+            Predicate<object> locGiaDinh = CollectionViewSource.GetDefaultView(lsPhongGiaDinh).Filter;
+            refeshLoaiPhong();
+            CollectionViewSource.GetDefaultView(lsPhongDon).Filter = locDon;
+            CollectionViewSource.GetDefaultView(lsPhongDoi).Filter = locDoi;
+            CollectionViewSource.GetDefaultView(lsPhongGiaDinh).Filter = locGiaDinh;
+            checkLoaiPhong(spLoaiPhong.Children.OfType<RadioButton>().First(rd => rd.IsChecked == true));
+        }
+
+        private void nhanVienDoiNgayGio()
+        {
+            if (dangDatGio)
+            {
+                return;
+            }
+            theoGioHienTai = false;
+            capNhatLaiDuLieuListViewTheoNgayGio();
+        }
+
         private void capNhatLaiDuLieuListViewTheoNgayGio()
         {
             DateTime dateTime = new DateTime();
@@ -234,7 +284,26 @@ namespace GUI.UserControls
         // Sự kiện loade UC
         private void ucPhong_Loaded(object sender, RoutedEventArgs e)
         {
+            theoGioHienTai = true;
+            datGioHienThi(DateTime.Now);
             capNhatLaiDuLieuListViewTheoNgayGio();
+            henGioCapNhat();
+        }
+
+        private void timer_Tick(object sender, EventArgs e)
+        {
+            henGioCapNhat();
+            //Không cập nhật khi đang xem ngày giờ khác hoặc đang mở lịch, đồng hồ để chọn
+            if (!theoGioHienTai || dtpChonNgay.IsDropDownOpen || tpGio.IsDropDownOpen)
+            {
+                return;
+            }
+            try
+            {
+                capNhatTheoGioHienTai();
+            }
+            catch (System.Data.Common.DbException) { } //Mất kết nối tạm thời: giữ dữ liệu cũ, phút sau thử lại
+            catch (System.Data.DataException) { }
         }
 
         //Khi click vào radioButton
@@ -287,12 +356,12 @@ namespace GUI.UserControls
         // Filter theo ngày tháng năm
         private void tpGio_SelectedTimeChanged(object sender, RoutedPropertyChangedEventArgs<DateTime?> e)
         {
-            capNhatLaiDuLieuListViewTheoNgayGio();
+            nhanVienDoiNgayGio();
         }
         
         private void selectedDateChang_DatePicker(object sender, SelectionChangedEventArgs e)
         {
-            capNhatLaiDuLieuListViewTheoNgayGio();
+            nhanVienDoiNgayGio();
         }
 
         #endregion

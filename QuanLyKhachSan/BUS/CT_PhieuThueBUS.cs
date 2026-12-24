@@ -44,6 +44,15 @@ namespace BUS
         {
             return CT_PhieuThueDAL.GetInstance().capNhatTienVaNgayTraThucTe(maCTPT,tienPhong, now, out errorCapNhatCTPT);
         }
+        public bool doiLichThue(int maCTPT, DateTime ngayBD, DateTime ngayKT, out string error)
+        {
+            return CT_PhieuThueDAL.GetInstance().doiLichThue(maCTPT, ngayBD, ngayKT, out error);
+        }
+
+        public bool capNhatNgayKT(int? maCTPT, DateTime ngayKT, out string error)
+        {
+            return CT_PhieuThueDAL.GetInstance().capNhatNgayKT(maCTPT, ngayKT, out error);
+        }
 
         public decimal tinhDoanhThuTheoThang(int thang, int nam)
         {

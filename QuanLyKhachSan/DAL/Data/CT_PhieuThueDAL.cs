@@ -120,6 +120,71 @@ namespace DAL.Data
             }
         }
 
+        public bool doiLichThue(int maCTPT, DateTime ngayBD, DateTime ngayKT, out string error)
+        {
+            error = string.Empty;
+            try
+            {
+                using (QLKhachSanEntities db = new QLKhachSanEntities())
+                {
+                    CT_PhieuThue ct = db.CT_PhieuThue.FirstOrDefault(p => p.MaCTPT == maCTPT);
+                    if (ct == null)
+                    {
+                        error = "Không tồn tại chi tiết phiếu thuê có mã: " + maCTPT;
+                        return false;
+                    }
+                    if (ct.TinhTrangThue != "Phòng đã đặt")
+                    {
+                        error = "Chỉ điều chỉnh được phòng ở trạng thái \"Phòng đã đặt\"";
+                        return false;
+                    }
+                    //Kiểm tra trùng lịch với các lượt đặt khác của phòng, bỏ qua chính lượt đặt đang điều chỉnh
+                    string soPhong = ct.SoPhong;
+                    bool trungLich = db.CT_PhieuThue.Any(p => p.SoPhong == soPhong && p.MaCTPT != maCTPT
+                                                            && p.TinhTrangThue != "Đã thanh toán"
+                                                            && p.NgayBD <= ngayKT && p.NgayKT >= ngayBD);
+                    if (trungLich)
+                    {
+                        error = "Phòng " + soPhong + " đã có khách khác đặt trong khoảng thời gian này";
+                        return false;
+                    }
+                    ct.NgayBD = ngayBD;
+                    ct.NgayKT = ngayKT;
+                    db.SaveChanges();
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+                return false;
+            }
+        }
+
+        public bool capNhatNgayKT(int? maCTPT, DateTime ngayKT, out string error)
+        {
+            error = string.Empty;
+            try
+            {
+                using (QLKhachSanEntities db = new QLKhachSanEntities())
+                {
+                    CT_PhieuThue ct = db.CT_PhieuThue.FirstOrDefault(p => p.MaCTPT == maCTPT);
+                    if (ct == null)
+                    {
+                        error = "Không tồn tại chi tiết phiếu thuê có mã: " + maCTPT;
+                        return false;
+                    }
+                    ct.NgayKT = ngayKT;
+                    db.SaveChanges();
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+                return false;
+            }
+        }
 
         public List<CT_PhieuThue> getPhieuThueTheoMaPT(int maPT)
         {

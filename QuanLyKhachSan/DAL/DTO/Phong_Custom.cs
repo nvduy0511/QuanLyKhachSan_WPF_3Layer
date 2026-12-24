@@ -35,7 +35,7 @@ namespace DAL.DTO
         public bool? IsDay {
             get 
             {
-                return this.SoGio >= 24;
+                return this.SoGio >= 24 || isDay == true;
             }
             set => isDay = value; 
         }

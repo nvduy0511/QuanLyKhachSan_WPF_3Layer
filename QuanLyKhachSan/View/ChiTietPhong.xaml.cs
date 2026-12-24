@@ -104,11 +104,30 @@ namespace GUI.View
             cbTinhTrang.Text = "Phòng đang thuê";
         }
 
+        //Xem trước hóa đơn theo giờ trả hiện tại, không ghi gì vào DB
+        private void click_XemBill(object sender, RoutedEventArgs e)
+        {
+            Phong_Custom phong = phong_CTPhong;
+            DateTime ngayTra = PhongBUS.GetInstance().ngayTraMacDinh(phong);
+            if (ngayTra != PhongBUS.GetInstance().boGiay(phong.NgayDi.Value))
+            {
+                phong = PhongBUS.GetInstance().tinhPhongTraSom(phong, ngayTra,
+                    PhongBUS.GetInstance().layTienPhongTheoSoPhong(phong.MaPhong, false),
+                    PhongBUS.GetInstance().layTienPhongTheoSoPhong(phong.MaPhong, true));
+            }
+            new XuatHoaDon(MaNV, phong, obDichVu, true).ShowDialog();
+        }
+
         private void click_ThanhToan(object sender, RoutedEventArgs e)
         {
+            XacNhanTraPhong xacNhan = new XacNhanTraPhong(phong_CTPhong);
+            if (xacNhan.ShowDialog() != true)
+            {
+                return;
+            }
             this.DialogResult = true;
             this.Visibility = Visibility.Hidden;
-            XuatHoaDon hoaDon = new XuatHoaDon(MaNV, phong_CTPhong, obDichVu);
+            XuatHoaDon hoaDon = new XuatHoaDon(MaNV, xacNhan.PhongThanhToan, obDichVu);
             hoaDon.ShowDialog();
             this.Close();
         }

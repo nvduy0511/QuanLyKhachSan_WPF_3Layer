@@ -70,9 +70,9 @@
                     <Grid Grid.Row="1">
                         <!--0-->
                         <Grid Grid.Column="0">
-                            <Grid Width="690" Height="230" Background="White" VerticalAlignment="Top" Margin="0 30 0 0">
+                            <Grid Width="690" Height="170" Background="White" VerticalAlignment="Top" Margin="0 10 0 0">
                                 <Grid.Clip>
-                                    <RectangleGeometry Rect="0,0,690,230" RadiusX="10" RadiusY="10"/>
+                                    <RectangleGeometry Rect="0,0,690,170" RadiusX="10" RadiusY="10"/>
                                 </Grid.Clip>
                                 <ListView x:Name="lvCTPT" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
@@ -98,7 +98,28 @@
 
                                 </ListView>
                             </Grid>
-                            
+                            <!--Điều chỉnh ngày giờ-->
+                            <StackPanel x:Name="spDieuChinh" Orientation="Horizontal" Visibility="Hidden"
+                                        HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0 0 0 25">
+                                <TextBlock x:Name="txblPhongDieuChinh" FontSize="15" FontWeight="Bold" Foreground="#00A3FF"
+                                           VerticalAlignment="Bottom" Margin="0 0 15 3"/>
+                                <materialDesign:PackIcon Kind="CalendarToday" Height="25" Width="25" VerticalAlignment="Bottom"/>
+                                <DatePicker x:Name="dtpNgayBD" Width="115" Margin="5 0 15 0"
+                                            materialDesign:HintAssist.Hint="Ngày bắt đầu"
+                                            Style="{StaticResource MaterialDesignFloatingHintDatePicker}"/>
+                                <materialDesign:PackIcon Kind="ClockOutline" Height="25" Width="25" VerticalAlignment="Bottom"/>
+                                <materialDesign:TimePicker x:Name="tpGioBD" Width="100" Margin="5 0 15 0"
+                                            materialDesign:HintAssist.Hint="Giờ bắt đầu"
+                                            Style="{StaticResource MaterialDesignFloatingHintTimePicker}"/>
+                                <materialDesign:PackIcon Kind="CalendarToday" Height="25" Width="25" VerticalAlignment="Bottom"/>
+                                <DatePicker x:Name="dtpNgayKT" Width="115" Margin="5 0 15 0"
+                                            materialDesign:HintAssist.Hint="Ngày kết thúc"
+                                            Style="{StaticResource MaterialDesignFloatingHintDatePicker}"/>
+                                <materialDesign:PackIcon Kind="ClockOutline" Height="25" Width="25" VerticalAlignment="Bottom"/>
+                                <materialDesign:TimePicker x:Name="tpGioKT" Width="100" Margin="5 0 15 0"
+                                            materialDesign:HintAssist.Hint="Giờ kết thúc"
+                                            Style="{StaticResource MaterialDesignFloatingHintTimePicker}"/>
+                            </StackPanel>
                         </Grid>
 
                     </Grid>
@@ -107,6 +128,18 @@
             <!--#endregion-->
 
             <Grid Grid.Row="2">
+                <Button Width="130" Height="37" Background="#478C10" Content="Điều chỉnh" Foreground="White"
+                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0 0 470 0" Click="click_DieuChinh">
+                    <Button.Clip>
+                        <RectangleGeometry Rect="0,0,130,37" RadiusX="10" RadiusY="10"/>
+                    </Button.Clip>
+                </Button>
+                <Button x:Name="btnLuu" Width="130" Height="37" Background="#478C10" Content="Lưu" IsEnabled="False"
+                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0 0 280 0" Click="click_Luu">
+                    <Button.Clip>
+                        <RectangleGeometry Rect="0,0,130,37" RadiusX="10" RadiusY="10"/>
+                    </Button.Clip>
+                </Button>
                 <Button Width="130" Height="37" Background="#9D9999" Content="Thoát"
                         HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0 0 90 0" Click="click_Thoat"   >
                     <Button.Clip>

@@ -188,6 +188,9 @@
     <Compile Include="View\Them_SuaTienNghi.xaml.cs">
       <DependentUpon>Them_SuaTienNghi.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\XacNhanTraPhong.xaml.cs">
+      <DependentUpon>XacNhanTraPhong.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\XuatHoaDon.xaml.cs">
       <DependentUpon>XuatHoaDon.xaml</DependentUpon>
     </Compile>
@@ -328,6 +331,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Them_SuaTienNghi.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\XacNhanTraPhong.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

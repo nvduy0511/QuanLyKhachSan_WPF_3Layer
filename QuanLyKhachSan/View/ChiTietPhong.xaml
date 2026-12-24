@@ -182,6 +182,22 @@
                         </Style>
                     </Button.Style>
                 </Button>
+                <Button Width="130" Height="37" Background="#478C10" Content="Xem bill" Foreground="White"
+                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0 0 660 0" Click="click_XemBill"  >
+                    <Button.Clip>
+                        <RectangleGeometry Rect="0,0,130,37" RadiusX="10" RadiusY="10"/>
+                    </Button.Clip>
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Visibility" Value="Hidden"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName= cbTinhTrang, Path=Text}" Value="Phòng đang thuê">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button Width="130" Height="37" Background="#478C10" Content="Nhận phòng" Foreground="White"
                         HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0 0 470 0" Click="click_NhanPhong"   >
                     <Button.Clip>
