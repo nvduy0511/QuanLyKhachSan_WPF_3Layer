@@ -1,0 +1,11 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# File sinh ra khi build
+[Bb]in/
+[Oo]bj/
+
+# Thư viện NuGet, Visual Studio tự tải lại theo packages.config
+packages/

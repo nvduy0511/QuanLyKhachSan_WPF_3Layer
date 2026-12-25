@@ -121,7 +121,7 @@ erDiagram
    data source=.\SQLEXPRESS
    ```
 
-4. **Chạy**: mở `QuanLyKhachSan/QuanLyKhachSan.sln`, đặt **GUI** làm Startup Project rồi nhấn `F5`.
+4. **Chạy**: mở `QuanLyKhachSan/QuanLyKhachSan.sln`, chuột phải vào Solution chọn **Restore NuGet Packages**, đặt **GUI** làm Startup Project rồi nhấn `F5`.
 
 5. **Đăng nhập** bằng tài khoản mẫu:
 

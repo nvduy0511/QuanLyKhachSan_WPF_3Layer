@@ -22,7 +22,7 @@ Tài liệu hướng dẫn chạy project trên máy Windows mới bằng Visual
 
 Thư mục `DTO/` có file project nhưng không nằm trong solution, không cần build. Các lớp DTO đang dùng nằm trong `DAL/DTO/`.
 
-Các thư viện NuGet đã được commit sẵn trong `QuanLyKhachSan/packages/`: EntityFramework 6.4.4, MaterialDesignThemes 4.1.0, MaterialDesignColors 2.0.1, Microsoft.SqlServer.Types 14.0.314.76.
+Các thư viện NuGet khai báo trong `packages.config` của GUI và DAL, không commit lên Git. Cần có Internet ở lần build đầu tiên để Visual Studio tải về `QuanLyKhachSan/packages/`.
 
 ## 2. Yêu cầu phần mềm
 
@@ -609,7 +609,7 @@ Lưu ý:
 1. Mở **`QuanLyKhachSan/QuanLyKhachSan.sln`** bằng Visual Studio.
 2. Trong Solution Explorer, chuột phải vào **GUI** → **Set as Startup Project**. BUS và DAL cũng được cấu hình là ứng dụng Windows nhưng không có cửa sổ để chạy.
 3. Chọn cấu hình **Debug** và **Any CPU**.
-4. Chọn **Build → Rebuild Solution**. Nếu báo thiếu package, chuột phải vào Solution → **Restore NuGet Packages** rồi build lại.
+4. Chuột phải vào Solution → **Restore NuGet Packages**, chờ tải xong rồi chọn **Build → Rebuild Solution**. Sau khi build, tạo thư mục `QuanLyKhachSan/bin/Debug/Res/` nếu chưa có, vì ứng dụng lưu ảnh đại diện vào đây và không tự tạo thư mục.
 5. Nhấn **F5**, đăng nhập bằng `admin` / `admin123`.
 
 ### Định dạng ngày giờ của Windows
